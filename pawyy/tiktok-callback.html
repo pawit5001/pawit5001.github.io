@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>TikTok sign-in — Pawyy Studio</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>TikTok sign-in</h1>
+<p id="msg">Reading the answer from TikTok…</p>
+<pre id="url" hidden></pre>
+<p><button id="copy" hidden>Copy</button></p>
+<p class="muted">Copy this whole address and paste it into <code>npm run tiktok-auth</code>, then close the page. This page sends nothing anywhere; the code works once, for a few minutes.</p>
+<script>
+  const q = new URLSearchParams(location.search);
+  const msg = document.getElementById('msg'), pre = document.getElementById('url'), btn = document.getElementById('copy');
+  if (q.get('code')) {
+    msg.textContent = 'TikTok approved. Paste this into the terminal:';
+    pre.textContent = location.href; pre.hidden = false; btn.hidden = false;
+    btn.onclick = () => navigator.clipboard.writeText(location.href).then(() => { btn.textContent = 'Copied'; });
+  } else {
+    msg.textContent = 'TikTok did not approve: ' + (q.get('error_description') || q.get('error') || 'no code in the address');
+  }
+</script>
+</body></html>
